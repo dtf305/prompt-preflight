@@ -107,7 +107,8 @@ def _iter_tool_uses(obj) -> List[Dict]:
     return out
 
 
-def from_claude_code_transcript(path: str, max_lines: int = 20000) -> Manifest:
+def records_from_claude_code_transcript(path: str, max_lines: int = 20000) -> List[Dict]:
+    """The raw {tool, input} records in call order (with duplicates kept)."""
     records: List[Dict] = []
     try:
         with open(path, encoding="utf-8") as fh:
@@ -123,5 +124,9 @@ def from_claude_code_transcript(path: str, max_lines: int = 20000) -> Manifest:
                     continue
                 records.extend(_iter_tool_uses(obj))
     except OSError:
-        return Manifest()
-    return from_records(records)
+        return []
+    return records
+
+
+def from_claude_code_transcript(path: str, max_lines: int = 20000) -> Manifest:
+    return from_records(records_from_claude_code_transcript(path, max_lines))

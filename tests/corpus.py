@@ -32,4 +32,31 @@ CASES = [
     ("make it better", True, False, False),
     ("why is this slow?", False, False, False),
     ("help", False, False, False),
+
+    # --- grown corpus: more real-world cases ---
+    # complete
+    ("Add a --verbose flag to main.py that prints each step to stderr; existing tests must pass.",
+     True, True, True),
+    ("Refactor UserService to split out the email sending into a Notifier class, keeping behaviour "
+     "unchanged and the tests green.", True, True, True),
+    ("Cap the upload size in handlers/upload.py to 10MB and return 413 above it; test_upload covers it.",
+     True, True, True),
+    ("Document the new --csv flag in README so users know it needs a Console export.", True, True, False),
+    ("Speed up load_config() in config.py so it doesn't re-read the file on every call; tests still pass.",
+     True, True, True),
+
+    # missing a definition of done (has target + goal)
+    ("Move the parsing helpers out of app.py into parsers.py", True, True, False),
+    ("Convert db.py from sqlite to postgres", True, True, False),
+    ("Delete the legacy v1 endpoints in routes.py", True, True, False),
+
+    # missing a target (has goal, maybe done)
+    ("Improve error handling so failures return a clear message", True, False, True),
+    ("Speed up the build", True, False, False),
+    ("Add logging", True, False, False),
+
+    # vague
+    ("this is broken", False, False, False),
+    ("continue", False, False, False),
+    ("do the needful", False, False, False),
 ]

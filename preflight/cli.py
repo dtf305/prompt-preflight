@@ -19,12 +19,16 @@ try:
     from .core import augment
     from .transcript import Manifest, from_claude_code_transcript, from_records
     from .rule import BASE_RULE, CHAT_RULE, personalize
+    from .templates import get as template_get, listing as template_listing
+    from .measure import measure_records, measure_transcript, format_report
 except ImportError:  # run directly as `python3 preflight/cli.py`
     import os
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from preflight.core import augment
     from preflight.transcript import Manifest, from_claude_code_transcript, from_records
     from preflight.rule import BASE_RULE, CHAT_RULE, personalize
+    from preflight.templates import get as template_get, listing as template_listing
+    from preflight.measure import measure_records, measure_transcript, format_report
 
 # A fixed scenario for `--self-check`: a session that already read some files,
 # edited one, and ran two searches.
@@ -91,7 +95,39 @@ def main(argv=None) -> int:
     ap.add_argument("--chat", action="store_true", help="with --rule: the chat-assistant variant (ChatGPT/Grok)")
     ap.add_argument("--profile", dest="profile_json",
                     help="with --rule: a JSON object of weak-spot flags (from the audit) to personalise the rule")
+    ap.add_argument("--template", metavar="TYPE",
+                    help="print a task-type prompt skeleton (bugfix/feature/refactor/debug/test/review/perf), "
+                         "or 'list' to see them")
+    ap.add_argument("--measure", action="store_true",
+                    help="count the re-reads and repeated searches in --transcript / --records (what pre-flight prevents)")
+    ap.add_argument("--avg-tokens", type=int, default=2000, help="with --measure: tokens per re-read for the estimate")
     args = ap.parse_args(argv)
+
+    if args.template:
+        if args.template == "list":
+            print("task-type prompt skeletons:\n" + template_listing())
+        elif template_get(args.template):
+            print(template_get(args.template))
+        else:
+            print(f"unknown template '{args.template}'. Options:\n" + template_listing(), file=sys.stderr)
+            return 2
+        return 0
+
+    if args.measure:
+        if args.transcript:
+            m = measure_transcript(args.transcript)
+        elif args.records:
+            try:
+                with open(args.records, encoding="utf-8") as fh:
+                    m = measure_records(json.load(fh))
+            except (OSError, ValueError) as e:
+                print(f"could not read records: {e}", file=sys.stderr)
+                return 1
+        else:
+            print("--measure needs --transcript PATH or --records PATH", file=sys.stderr)
+            return 2
+        print(format_report(m, args.avg_tokens))
+        return 0
 
     if args.self_check:
         print(self_check())

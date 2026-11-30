@@ -94,6 +94,26 @@ python3 preflight/cli.py --rule          # agentic tools (Kiro, Cursor, Codex, C
 python3 preflight/cli.py --rule --chat   # chat assistants (ChatGPT, Grok)
 ```
 
+### Prompt templates (start from a complete shape)
+
+Task-type skeletons that already carry a target, a goal, and a definition of done, so
+you fill blanks instead of remembering the structure:
+
+```
+python3 preflight/cli.py --template list      # bugfix / feature / refactor / debug / test / review / perf
+python3 preflight/cli.py --template bugfix
+```
+
+### Measure the waste it prevents
+
+Count the files re-read and searches repeated in a session (the re-lookups pre-flight
+removes), with a labelled token estimate:
+
+```
+python3 preflight/cli.py --measure --transcript SESSION.jsonl
+python3 preflight/cli.py --measure --records records.json --avg-tokens 2500
+```
+
 ### Personalised to how *you* prompt
 
 The audit (`ai-spend-audit`) profiles your own prompt habits (structure only, never

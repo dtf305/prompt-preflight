@@ -23,7 +23,7 @@ _GOAL = re.compile(r"\b(add|fix|implement|refactor|write|update|remove|delete|cr
                    r"make|build|rename|move|split|merge|optimi[sz]e|document|test|wire|handle|"
                    r"support|migrate|replace|extract|inline|revert|debug|investigate|review|"
                    r"clean|speed|cap|parse|print|profile|benchmark|lint|validate|cache|disable|"
-                   r"enable|rework|tidy|convert|port|bump|upgrade|downgrade|guard|silence)\b", re.I)
+                   r"enable|rework|tidy|convert|port|bump|upgrade|downgrade|guard|silence|improve)\b", re.I)
 # A reference to a concrete target: a path, a dotted/qualified name, a quoted token,
 # a function-ish name with parens, a CamelCase identifier, or a snake_case identifier.
 _PATHISH = re.compile(r"[\w./-]+\.[A-Za-z0-9]{1,8}\b|/[\w./-]+|\b[\w]+/[\w./-]+")
