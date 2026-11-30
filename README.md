@@ -34,8 +34,16 @@ Prompt check — the request is missing: no definition of done (...). Infer it f
 |---|---|---|
 | **Claude Code** | `UserPromptSubmit` hook injects `additionalContext` | `hooks/claude_code_user_prompt_submit.py` |
 | **Kiro** | always-on steering doc (+ optional agent hook running the CLI) | `kiro/` |
+| **Cursor** | Rules (User Rules or `.cursor/rules/*.mdc`) | `integrations/cursor/` |
+| **Codex** | `AGENTS.md` (global or repo root) | `integrations/codex/` |
+| **ChatGPT** | Custom Instructions / Project / Custom GPT | `integrations/chatgpt/` |
+| **Grok** | Custom Instructions | `integrations/grok/` |
 | **Portable skill** | `SKILL.md` any skill-aware agent loads | `skill/SKILL.md` |
 | **Any tool / CLI** | shared engine on the command line | `preflight/cli.py` |
+
+See `integrations/README.md` for a one-table overview and a per-tool test. Agentic
+tools (Claude Code, Kiro, Cursor, Codex) get the full "reuse context + check the
+request" discipline; chat assistants (ChatGPT, Grok) get the prompt-correctness half.
 
 ### Claude Code
 
