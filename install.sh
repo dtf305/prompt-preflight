@@ -16,10 +16,12 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT=""
 AUTO=0
+TRACK="stable"   # the reviewed release branch; override with --branch
 while [ $# -gt 0 ]; do
   case "$1" in
     --project) PROJECT="$(cd "$2" && pwd)"; shift 2 ;;
     --auto-update) AUTO=1; shift ;;
+    --branch) TRACK="$2"; shift 2 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -36,6 +38,17 @@ link() {  # src dest : symlink dest -> src, backing up a real file first
 }
 
 echo "prompt-preflight: installing by reference from $REPO"
+echo
+
+# Track the reviewed release branch if it exists, so installs follow vetted changes.
+git -C "$REPO" fetch -q origin 2>/dev/null || true
+if git -C "$REPO" rev-parse --verify --quiet "origin/$TRACK" >/dev/null 2>&1; then
+  git -C "$REPO" checkout -q "$TRACK" 2>/dev/null || true
+  git -C "$REPO" pull -q 2>/dev/null || true
+  echo "tracking the reviewed '$TRACK' branch (override with --branch NAME)"
+else
+  echo "tracking '$(git -C "$REPO" rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)' (no '$TRACK' branch yet)"
+fi
 echo
 
 echo "Kiro (global, all projects):"
