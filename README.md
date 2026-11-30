@@ -110,6 +110,39 @@ python3 preflight/cli.py --rule --profile ~/preflight-profile.json > ~/.kiro/ste
 That closes the loop: **audit** finds how you prompt → **prompt-preflight** enforces
 a rule tuned to your weak spots.
 
+## Install once, stay current (shared rule, personal config untouched)
+
+The rule improves over time, so install it **by reference**, not as a copy. `install.sh`
+points each tool at the file in this clone (a symlink, or the Claude Code hook that
+runs the repo script), so one `git pull` updates every tool at once.
+
+```
+git clone https://github.com/dtf305/prompt-preflight ~/prompt-preflight
+~/prompt-preflight/install.sh                      # global pieces (Kiro) + instructions
+~/prompt-preflight/install.sh --project ~/code/app # also link per-project pieces (Cursor, Codex)
+```
+
+Keep it current:
+
+```
+git -C ~/prompt-preflight pull                     # updates every linked tool
+# or auto-update daily (crontab):
+# 0 9 * * *  git -C ~/prompt-preflight pull -q
+```
+
+The installer touches only the shared pre-flight rule. It never writes your personal
+style or presentation config (for example a Codex deck default in `~/.codex/AGENTS.md`):
+that stays yours and never comes from this repo. If a tool already has a real file where
+a link would go, the installer backs it up first.
+
+What references the repo, so it updates on pull:
+- **Kiro** `~/.kiro/steering/prompt-preflight.md` -> clone (symlink)
+- **Cursor** `<project>/.cursor/rules/prompt-preflight.mdc` -> clone (symlink)
+- **Codex** `<project>/AGENTS.md` -> clone (symlink, only when the project has no AGENTS.md)
+- **Claude Code** hook runs the repo script directly
+- **ChatGPT / Grok** have no file surface, so they are paste-once and update by re-pasting
+  `python3 preflight/cli.py --rule --chat` when you want the latest.
+
 ## Privacy
 
 Local and standard-library only. No sockets are opened. The prompt text is
