@@ -18,11 +18,13 @@ from typing import Optional
 try:
     from .core import augment
     from .transcript import Manifest, from_claude_code_transcript, from_records
+    from .rule import BASE_RULE, CHAT_RULE, personalize
 except ImportError:  # run directly as `python3 preflight/cli.py`
     import os
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from preflight.core import augment
     from preflight.transcript import Manifest, from_claude_code_transcript, from_records
+    from preflight.rule import BASE_RULE, CHAT_RULE, personalize
 
 # A fixed scenario for `--self-check`: a session that already read some files,
 # edited one, and ran two searches.
@@ -84,10 +86,30 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true", help="emit JSON instead of plain text")
     ap.add_argument("--self-check", action="store_true",
                     help="run built-in scenarios and print the context that would be injected, then exit")
+    ap.add_argument("--rule", action="store_true",
+                    help="print the canonical pre-flight rule text (for steering / rules / instructions) and exit")
+    ap.add_argument("--chat", action="store_true", help="with --rule: the chat-assistant variant (ChatGPT/Grok)")
+    ap.add_argument("--profile", dest="profile_json",
+                    help="with --rule: a JSON object of weak-spot flags (from the audit) to personalise the rule")
     args = ap.parse_args(argv)
 
     if args.self_check:
         print(self_check())
+        return 0
+
+    if args.rule:
+        profile = {}
+        if args.profile_json:
+            try:
+                with open(args.profile_json, encoding="utf-8") as fh:
+                    profile = json.load(fh)
+            except (OSError, ValueError) as e:
+                print(f"could not read profile: {e}", file=sys.stderr)
+                return 1
+        if profile:
+            print(personalize(profile, chat=args.chat))
+        else:
+            print(CHAT_RULE if args.chat else BASE_RULE)
         return 0
 
     if args.prompt_file == "-":

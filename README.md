@@ -82,6 +82,34 @@ Runs built-in scenarios and prints the exact context the engine would inject: th
 REUSE block for a session that already read files, the missing-piece check for a
 vague request, and nothing at all for a complete request on a fresh session.
 
+## Improving prompts (not just checking them)
+
+The rule tells the agent to **propose and confirm** rather than guess or interrogate:
+on a vague request it states the specific task it's about to do (target + change +
+how it'll verify) in one line and proceeds unless corrected — with a worked example
+baked in. Print the canonical rule for any surface:
+
+```
+python3 preflight/cli.py --rule          # agentic tools (Kiro, Cursor, Codex, Claude Code)
+python3 preflight/cli.py --rule --chat   # chat assistants (ChatGPT, Grok)
+```
+
+### Personalised to how *you* prompt
+
+The audit (`ai-spend-audit`) profiles your own prompt habits (structure only, never
+content) and writes a weak-spot profile; feed it in to tune the rule to the things
+you actually skip:
+
+```
+# in ai-spend-audit, from your real history:
+python3 audit.py --preflight-profile ~/preflight-profile.json
+# then:
+python3 preflight/cli.py --rule --profile ~/preflight-profile.json > ~/.kiro/steering/prompt-preflight.md
+```
+
+That closes the loop: **audit** finds how you prompt → **prompt-preflight** enforces
+a rule tuned to your weak spots.
+
 ## Privacy
 
 Local and standard-library only. No sockets are opened. The prompt text is

@@ -94,10 +94,15 @@ Before you act on a task or coding request, do a quick pre-flight:
 - Reuse what you already have. Don't re-read files, re-run searches, or re-ask for
   facts, decisions or code already given this session. If the request names a file,
   go to the one you already know instead of searching for it.
-- Check the request names three things: a target (what specifically to change), a
-  goal (what should change), and a definition of done (how we'll know it's right — a
-  test, an output, a behaviour). If one is missing and you can't reasonably infer it,
-  ask one concise question before broad exploration or a long answer.
+- Make the request correct, then confirm -- don't guess, don't interrogate. Check it
+  names a target (what specifically to change), a goal (what should change), and a
+  definition of done (how we'll know it's right -- a test, an output, a behaviour).
+  If any is vague or missing, state the specific task you're about to do in one line
+  (target + change + how you'll verify it) and proceed unless corrected. Ask a
+  question only if you genuinely can't form a specific interpretation.
+  Example -- "fix the auth bug" becomes: "I'll make login() reject an expired token
+  with a 401 instead of a 500, verified by a new test -- proceeding unless you'd
+  rather otherwise."
 - Then go straight to it. Don't re-explore to rediscover what you already have.
 
 Keep it to one quick step, not extra process.

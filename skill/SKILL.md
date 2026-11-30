@@ -38,12 +38,14 @@ so far, or skip the flag and rely on the checklist below.
    searches you already ran this session. Do not Read or Grep any of them again
    unless you changed the file. Resolve any filename the request names to the
    path you already saw rather than searching for it.
-2. **Check the request is complete** — does it name:
-   - a **target** (a file, function, or symbol)?
-   - a **goal** (what should change)?
-   - a **definition of done** (a test to pass, a behaviour to produce)?
-   If one is missing, infer it from the context you already have; only if you
-   truly cannot, ask one concise question before broad exploration.
+2. **Check the request is complete, then confirm — don't guess, don't interrogate.**
+   Does it name a **target** (file/function/symbol), a **goal** (what changes), and a
+   **definition of done** (a test to pass, a behaviour to produce)? If any is vague or
+   missing, state the specific task you're about to do in one line — target + change +
+   how you'll verify it — and proceed unless corrected. Ask an open question only when
+   you genuinely can't form a specific interpretation.
+   - Example — "fix the auth bug" → "I'll make `login()` reject an expired token with
+     401 instead of 500, verified by a new `test_expired_token` — proceeding."
 3. **Then act** — go straight to the known files; don't re-explore the repo.
 
 Keep this to one step. The point is to save the re-work, not to add ceremony.

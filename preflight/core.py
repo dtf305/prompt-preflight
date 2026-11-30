@@ -141,8 +141,9 @@ def augment(prompt_text: str, manifest: Optional[Manifest] = None,
     gaps = lint.gaps
     if gaps:
         lines.append("Prompt check — the request is missing: " + "; ".join(gaps) + ". "
-                     "Infer it from the context above if you can; otherwise ask one concise question "
-                     "before doing broad exploration.")
+                     "Don't guess and don't ask an open question: state the specific task you'll do "
+                     "(target + change + how you'll verify it) in one line and proceed unless corrected; "
+                     "ask only if you can't form a specific interpretation.")
 
     context = ""
     if lines:
