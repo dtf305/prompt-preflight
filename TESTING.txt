@@ -1,0 +1,104 @@
+PROMPT-PREFLIGHT — HOW TO TEST IT
+=================================
+
+What it is
+----------
+A small rule you add to your AI coding tool. Before the AI starts a task it does a
+quick "pre-flight": it reuses what it already has (instead of re-reading files or
+re-asking you), and it checks your request actually says what to change, the goal,
+and how we'll know it's done. If something's missing it asks ONE short question
+instead of guessing or wandering off.
+
+It works in Claude Code, Kiro, Cursor, Codex, ChatGPT and Grok.
+
+
+==================================================================
+THE 2-MINUTE TEST (no install, no download needed)
+==================================================================
+Works for ChatGPT, Grok, and Cursor (via its Rules box).
+
+1. Copy the rule text at the BOTTOM of this file ("THE RULE").
+2. Paste it into your tool's instructions box:
+     - ChatGPT: Settings -> Personalization -> Custom Instructions
+     - Grok:    Settings -> Custom Instructions
+     - Cursor:  Settings -> Rules -> User Rules
+3. Start a chat. Give it a little context (a goal, a code snippet, a file).
+4. Then type exactly:   fix it
+5. Watch what happens (see "WHAT WORKING LOOKS LIKE" below).
+6. To be sure it's the rule doing it: remove the rule, reload, type "fix it" again.
+   It should now guess or start exploring. Put the rule back and it asks again.
+
+
+==================================================================
+WHAT WORKING LOOKS LIKE
+==================================================================
+RULE ON  ->  it asks one short question, like:
+             "Which file is 'it', what should change, and how will we know it's fixed?"
+             and it does NOT re-ask for things you already told it.
+
+RULE OFF ->  it guesses what "it" means, or starts opening/searching files.
+
+The behaviour flipping on and off with the rule is the proof.
+
+
+==================================================================
+FULL INSTALL (for the coding tools — needs the repo)
+==================================================================
+These steps clone the project first. You need access to the private repo
+dtf305/prompt-preflight (ask Niall if you don't). GitHub CLI ("gh") must be
+installed and logged in.
+
+Clone it once:
+    gh repo clone dtf305/prompt-preflight ~/prompt-preflight
+
+Prove the engine works (no tool needed):
+    cd ~/prompt-preflight && python3 preflight/cli.py --self-check
+    (You should see a "REUSE" block in the first two examples, nothing in the third.)
+
+--- Kiro (applies to every project) ---
+    mkdir -p ~/.kiro/steering
+    cp ~/prompt-preflight/kiro/steering.md ~/.kiro/steering/prompt-preflight.md
+    Then reload Kiro.
+
+--- Cursor (one project) ---
+    cd /the/project/you/open/in/cursor
+    mkdir -p .cursor/rules
+    cp ~/prompt-preflight/integrations/cursor/prompt-preflight.mdc .cursor/rules/prompt-preflight.mdc
+    Then reload Cursor.
+    (Or skip files: paste THE RULE into Settings -> Rules -> User Rules.)
+
+--- Codex (applies to every project) ---
+    mkdir -p ~/.codex
+    cat ~/prompt-preflight/integrations/codex/AGENTS.md >> ~/.codex/AGENTS.md
+
+--- Claude Code ---
+    Edit ~/.claude/settings.json and add this (put your real clone path in):
+      {
+        "hooks": {
+          "UserPromptSubmit": [
+            { "hooks": [ { "type": "command",
+                "command": "python3 /ABS/PATH/prompt-preflight/hooks/claude_code_user_prompt_submit.py" } ] }
+          ]
+        }
+      }
+
+Then run the test: give the tool some context and type "fix it".
+
+
+==================================================================
+THE RULE  (copy everything between the lines)
+==================================================================
+------------------------------------------------------------------
+Before you act on a task or coding request, do a quick pre-flight:
+
+- Reuse what you already have. Don't re-read files, re-run searches, or re-ask for
+  facts, decisions or code already given this session. If the request names a file,
+  go to the one you already know instead of searching for it.
+- Check the request names three things: a target (what specifically to change), a
+  goal (what should change), and a definition of done (how we'll know it's right — a
+  test, an output, a behaviour). If one is missing and you can't reasonably infer it,
+  ask one concise question before broad exploration or a long answer.
+- Then go straight to it. Don't re-explore to rediscover what you already have.
+
+Keep it to one quick step, not extra process.
+------------------------------------------------------------------
