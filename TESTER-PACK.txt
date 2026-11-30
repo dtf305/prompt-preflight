@@ -1,22 +1,8 @@
-PROMPT-PREFLIGHT - TESTER PACK (paste only, nothing to download)
-================================================================
+prompt-preflight - make your AI tool stop guessing and stop re-reading what it
+already has. Nothing to download. Paste one rule, then test it.
 
-There is nothing to install, clone, or run. This is just instructions you paste
-into your AI tool's settings. It is inert text. It changes how the tool handles a
-request (reuse what it has, confirm a vague request before acting), not how it is
-built.
+1) PASTE THIS into your tool's rules/instructions box:
 
-Pick your tool, paste the matching block into the box named, and you are done.
-To test: give the tool a little context, then type:  fix it
-Rule working  -> it states back the specific task and proceeds, or asks one short
-                 question, instead of guessing or re-exploring.
-Rule off      -> it guesses or starts searching.
-
-
-================================================================
-CHATGPT  (Settings -> Personalization -> Custom Instructions)
-GROK     (Settings -> Personalize / Custom Instructions)
-----------------------------------------------------------------
 Before you act on a task or coding request, do a quick pre-flight:
 
 - Reuse what is already established in this conversation. Do not re-ask for or re-derive facts, decisions or code already given. Build on them.
@@ -26,66 +12,17 @@ Before you act on a task or coding request, do a quick pre-flight:
 
 Keep this to a quick check, not extra process.
 
+2) WHERE TO PASTE IT:
+   ChatGPT - Settings > Personalization > Custom Instructions
+   Grok    - Settings > Custom Instructions
+   Cursor  - Settings > Rules > User Rules
+   Kiro    - save it as a file: ~/.kiro/steering/prompt-preflight.md
+   Codex   - paste into a project's AGENTS.md
 
-================================================================
-CURSOR   (Settings -> Rules -> User Rules)
-----------------------------------------------------------------
-# Prompt pre-flight
+3) TEST IT: give the tool a little context, then type:  fix it
+   Working -> it states the specific task and proceeds, or asks ONE short
+             question, instead of guessing or re-exploring.
+   Off     -> it guesses or starts searching.
 
-Before exploring the codebase or editing, do one pre-flight step. Avoid two wastes: acting on an underspecified request, and re-gathering context you already have.
-
-- **Reuse what you have.** Before you read a file or run a search, check whether you already did it this session. If so, use what you already saw. Do not re-read or re-search unless the file changed. If the request names a file, open the path you already know instead of searching for it.
-- **Make the request correct, then confirm. Do not guess, do not interrogate.** Check it names a target (a file, function or symbol), a goal (what should change), and a definition of done (a test to pass or a behaviour to produce). If any is vague or missing, state the specific task you are about to do in one line (target, change, and how you will verify it), then proceed unless corrected. Ask an open question only when you genuinely cannot form a specific interpretation.
-  - Example. Request: "fix the auth bug". Reply: "I will make `login()` in `auth.py` reject an expired token with 401 instead of 500, verified by a new `test_expired_token`, proceeding unless you want otherwise." Then go.
-- **Then go straight to the known files.** Do not re-explore the repo to rediscover what you already have.
-
-Keep it to one step. This saves re-work. It is not extra process.
-
-
-================================================================
-KIRO     (create a text file and paste this in)
-File:  ~/.kiro/steering/prompt-preflight.md     (global, all projects)
-   or: <project>/.kiro/steering/prompt-preflight.md   (one project)
-----------------------------------------------------------------
----
-inclusion: always
----
-
-# Prompt pre-flight
-
-Before exploring the codebase or editing, do one pre-flight step. Avoid two wastes: acting on an underspecified request, and re-gathering context you already have.
-
-- **Reuse what you have.** Before you read a file or run a search, check whether you already did it this session. If so, use what you already saw. Do not re-read or re-search unless the file changed. If the request names a file, open the path you already know instead of searching for it.
-- **Make the request correct, then confirm. Do not guess, do not interrogate.** Check it names a target (a file, function or symbol), a goal (what should change), and a definition of done (a test to pass or a behaviour to produce). If any is vague or missing, state the specific task you are about to do in one line (target, change, and how you will verify it), then proceed unless corrected. Ask an open question only when you genuinely cannot form a specific interpretation.
-  - Example. Request: "fix the auth bug". Reply: "I will make `login()` in `auth.py` reject an expired token with 401 instead of 500, verified by a new `test_expired_token`, proceeding unless you want otherwise." Then go.
-- **Then go straight to the known files.** Do not re-explore the repo to rediscover what you already have.
-
-Keep it to one step. This saves re-work. It is not extra process.
-
-
-================================================================
-CODEX    (paste into an AGENTS.md)
-File:  <project>/AGENTS.md          (that project only, recommended)
-   or: ~/.codex/AGENTS.md           (all your projects; keep your own config above it)
-----------------------------------------------------------------
-# Prompt pre-flight
-
-Before exploring the codebase or editing, do one pre-flight step. Avoid two wastes: acting on an underspecified request, and re-gathering context you already have.
-
-- **Reuse what you have.** Before you read a file or run a search, check whether you already did it this session. If so, use what you already saw. Do not re-read or re-search unless the file changed. If the request names a file, open the path you already know instead of searching for it.
-- **Make the request correct, then confirm. Do not guess, do not interrogate.** Check it names a target (a file, function or symbol), a goal (what should change), and a definition of done (a test to pass or a behaviour to produce). If any is vague or missing, state the specific task you are about to do in one line (target, change, and how you will verify it), then proceed unless corrected. Ask an open question only when you genuinely cannot form a specific interpretation.
-  - Example. Request: "fix the auth bug". Reply: "I will make `login()` in `auth.py` reject an expired token with 401 instead of 500, verified by a new `test_expired_token`, proceeding unless you want otherwise." Then go.
-- **Then go straight to the known files.** Do not re-explore the repo to rediscover what you already have.
-
-Keep it to one step. This saves re-work. It is not extra process.
-
-
-================================================================
-Notes
-----------------------------------------------------------------
-- Nothing here downloads or executes. You are authoring your own settings file or
-  pasting into a settings box.
-- When the rule is updated, you will be sent the new text. Replace the block and
-  re-paste. That is the whole update process.
-- Claude Code has a deeper hook version that needs code; it is optional and not
-  part of this tester pack.
+Want it installed and auto-updating (coding tools)? See:
+https://github.com/dtf305/prompt-preflight
