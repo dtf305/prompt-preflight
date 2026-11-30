@@ -4,16 +4,32 @@ Kiro has no pre-prompt hook equivalent to Claude Code's `UserPromptSubmit`, so t
 reliable integration is **steering** (always-on instructions the agent self-applies),
 optionally backed by the same `preflight` CLI run from an **agent hook**.
 
-## 1. Steering (always works)
+## 1. Steering (always works — this is the one to use)
 
-Copy `steering.md` into your project's `.kiro/steering/` directory:
+Kiro steering has two scopes:
 
-```
-cp kiro/steering.md .kiro/steering/prompt-preflight.md
-```
+- **Global — `~/.kiro/steering/`** — applies to **all** workspaces (IDE + CLI). Use
+  this to get the discipline everywhere, once:
 
-With "Inclusion: always", Kiro reads it on every interaction, so the agent applies
-the reuse-and-correctness discipline itself — no command execution required.
+  ```
+  mkdir -p ~/.kiro/steering && cp kiro/steering.md ~/.kiro/steering/prompt-preflight.md
+  ```
+
+- **Workspace — `.kiro/steering/`** — applies to that one project (overrides global
+  on conflict):
+
+  ```
+  cp kiro/steering.md .kiro/steering/prompt-preflight.md
+  ```
+
+`steering.md` has `inclusion: always`, so Kiro loads it on every interaction and the
+agent applies the reuse-and-correctness discipline itself — no command execution
+required. Notes: global steering covers IDE and CLI, **not** Kiro Web/Mobile (upload
+via Configuration Sync for those); and **custom agents** load steering only if their
+config includes `"resources": ["file://.kiro/steering/**/*.md"]`. Other inclusion
+modes exist if you don't want it always-on: `fileMatch` (+ `fileMatchPattern`),
+`manual` (`#prompt-preflight`), and `auto` (`name` + `description`, loaded when the
+request matches).
 
 ## 2. Agent hook (manual button)
 
