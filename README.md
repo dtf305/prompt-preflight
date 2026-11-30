@@ -1,5 +1,14 @@
 # prompt-preflight
 
+> Make a prompt correct before the agent runs, and stop it re-reading what it
+> already has. Works in Claude Code, Kiro, Cursor, Codex, ChatGPT, and Grok.
+
+**What it is, in five seconds:** a small rule you add to your AI coding tool. Before
+the agent starts, it reuses what it already gathered (instead of re-reading files or
+re-asking you) and checks your request actually names what to change, the goal, and
+how you will know it is done. If something is missing, it states back the specific
+task and proceeds, instead of guessing or wandering off.
+
 A write-time check that makes a coding request **correct** and stops the AI tool
 from **re-looking-up things it already has**. It closes the loop after an audit:
 the audit shows *how* you prompt; this fixes the prompt at the moment it runs.
@@ -15,6 +24,37 @@ Context already gathered in this session - REUSE it; do not re-read these files 
   Files already read: app/server.py, app/db.py
   Searches already run: TenantAuth
 Prompt check - the request is missing: no definition of done (...). Infer it from the context above if you can; otherwise ask one concise question before broad exploration.
+```
+
+## Install
+
+Two ways in. Pick one.
+
+**A. Paste it (chat tools, 30 seconds, nothing to clone).** Copy the rule into your
+tool's rules box. ChatGPT / Grok: Custom Instructions. Cursor: Settings -> Rules ->
+User Rules. The text is in [`TESTER-PACK.txt`](TESTER-PACK.txt), or print it:
+
+```
+python3 preflight/cli.py --rule          # agentic tools (Cursor, Kiro, Codex)
+python3 preflight/cli.py --rule --chat   # chat tools (ChatGPT, Grok)
+```
+
+**B. Install it (coding tools, auto-updates on `git pull`).**
+
+```
+git clone https://github.com/dtf305/prompt-preflight ~/prompt-preflight
+~/prompt-preflight/install.sh                      # Kiro (global) + prints the rest
+~/prompt-preflight/install.sh --project ~/code/app # also link Cursor + Codex for a project
+```
+
+Update any time with `git -C ~/prompt-preflight pull`; every linked tool follows. The
+installer links each tool to this clone and never touches your personal style config.
+Details in [Install once, stay current](#install-once-stay-current-shared-rule-personal-config-untouched).
+
+Prove it works with no tool and no network:
+
+```
+python3 preflight/cli.py --self-check
 ```
 
 ## What it does
