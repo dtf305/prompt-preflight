@@ -62,6 +62,17 @@ EOF
 
 `--records records.json` (a JSON array of `{"tool","input"}`) substitutes for a
 transcript on tools that don't produce one. `--json` emits machine-readable output.
+Run as `python3 -m preflight.cli …` or `python3 preflight/cli.py …` — both work.
+
+### Prove it works (no Kiro, no network)
+
+```
+python3 preflight/cli.py --self-check
+```
+
+Runs built-in scenarios and prints the exact context the engine would inject: the
+REUSE block for a session that already read files, the missing-piece check for a
+vague request, and nothing at all for a complete request on a fresh session.
 
 ## Privacy
 
