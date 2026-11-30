@@ -21,14 +21,19 @@ from .transcript import Manifest
 # An imperative that signals a clear goal.
 _GOAL = re.compile(r"\b(add|fix|implement|refactor|write|update|remove|delete|create|change|"
                    r"make|build|rename|move|split|merge|optimi[sz]e|document|test|wire|handle|"
-                   r"support|migrate|replace|extract|inline|revert|debug|investigate|review)\b", re.I)
+                   r"support|migrate|replace|extract|inline|revert|debug|investigate|review|"
+                   r"clean|speed|cap|parse|print|profile|benchmark|lint|validate|cache|disable|"
+                   r"enable|rework|tidy|convert|port|bump|upgrade|downgrade|guard|silence)\b", re.I)
 # A reference to a concrete target: a path, a dotted/qualified name, a quoted token,
-# a function-ish name with parens, or a CamelCase identifier.
+# a function-ish name with parens, a CamelCase identifier, or a snake_case identifier.
 _PATHISH = re.compile(r"[\w./-]+\.[A-Za-z0-9]{1,8}\b|/[\w./-]+|\b[\w]+/[\w./-]+")
-_SYMBOL = re.compile(r"`[^`]+`|\b[a-z_][a-z0-9_]*\([^)]*\)|\b[A-Z][a-zA-Z0-9]+[A-Z][a-zA-Z0-9]*\b")
-# A hint that "done" is defined.
-_DONE = re.compile(r"\b(so that|should|must|expect|accept|acceptance|done when|pass(es|ing)?|"
-                   r"green|returns?|handles?|without|instead of|no longer|ensure)\b", re.I)
+_SYMBOL = re.compile(r"`[^`]+`|\b[a-z_][a-z0-9_]*\([^)]*\)|\b[A-Z][a-zA-Z0-9]+[A-Z][a-zA-Z0-9]*\b|"
+                     r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b")
+# A hint that "done" is defined: an expectation, a test, a concrete behaviour or output.
+_DONE = re.compile(r"\b(so that|so (it|the|they|that|we|i)|should|must|expect|accept|acceptance|"
+                   r"done when|pass(es|ing)?|green|returns?|handles?|without|instead of|no longer|"
+                   r"ensure|tests?|prints?|outputs?|renders?|logs?|matches?|valid(ate|ates|ation)?|"
+                   r"coverage|until|don'?t|doesn'?t|won'?t|\d{3})\b", re.I)
 
 # Bare filename token (for resolving to a real repo path).
 _BARE_FILE = re.compile(r"\b([\w-]+\.[A-Za-z0-9]{1,8})\b")

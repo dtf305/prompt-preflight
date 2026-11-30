@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Prompt pre-flight",
+  "description": "Before acting on a task: reuse context already gathered this session (don't re-read files or re-run searches) and check the request names a target, a goal, and a definition of done.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered",
+    "patterns": []
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Pre-flight this task before you start exploring or editing.\n\n1. Reuse what you already have. List the files you have already read and the searches you have already run in this session. Do NOT re-read or re-search any of them unless the file changed. If the request names a file, open the path you already know instead of searching for it.\n2. Check the request is complete: does it name a target (a file, function or symbol), a goal (what should change), and a definition of done (a test to pass or a behaviour to produce)? If one is missing, infer it from the context you already have; only if you truly cannot, ask one concise question before broad exploration.\n3. If a shell is available, you may instead run the bundled engine for an exact manifest:\n   python3 /ABS/PATH/prompt-preflight/preflight/cli.py --prompt-file - --records .kiro/preflight-records.json --repo . <<'EOF'\n   <the task>\n   EOF\n   and apply its [prompt-preflight] output.\n\nThen go straight to the known files. Keep this to one step."
+  }
+}
