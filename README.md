@@ -1,0 +1,76 @@
+# prompt-preflight
+
+A write-time check that makes a coding request **correct** and stops the AI tool
+from **re-looking-up things it already has**. It closes the loop after an audit:
+the audit shows *how* you prompt; this fixes the prompt at the moment it runs.
+
+One shared engine, three thin adapters. Standard library only, **no network, no
+stored prompt text** — it reads the *structure* of the prompt and the session
+transcript (which files were read, which searches ran) and returns a short block of
+context to inject so the agent reuses what it has.
+
+```
+[prompt-preflight]
+Context already gathered in this session — REUSE it; do not re-read these files or re-run these searches unless you changed them:
+  Files already read: app/server.py, app/db.py
+  Searches already run: TenantAuth
+Prompt check — the request is missing: no definition of done (...). Infer it from the context above if you can; otherwise ask one concise question before broad exploration.
+```
+
+## What it does
+
+1. **Anti-re-lookup.** Builds a manifest of files already read, files edited, and
+   searches already run this session, and tells the agent to reuse them. It also
+   resolves bare filenames in the request to real repo paths so the agent opens
+   them directly instead of searching.
+2. **Prompt correctness.** Lints the request for a **target** (file/function/symbol),
+   a **goal** (an action verb), and a **definition of done** (a test or behaviour),
+   and names what's missing. "Augment silently" — it never blocks; it only adds
+   context.
+
+## Surfaces
+
+| Surface | How | File |
+|---|---|---|
+| **Claude Code** | `UserPromptSubmit` hook injects `additionalContext` | `hooks/claude_code_user_prompt_submit.py` |
+| **Kiro** | always-on steering doc (+ optional agent hook running the CLI) | `kiro/` |
+| **Portable skill** | `SKILL.md` any skill-aware agent loads | `skill/SKILL.md` |
+| **Any tool / CLI** | shared engine on the command line | `preflight/cli.py` |
+
+### Claude Code
+
+Add to `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command",
+          "command": "python3 /ABS/PATH/prompt-preflight/hooks/claude_code_user_prompt_submit.py" } ] }
+    ]
+  }
+}
+```
+
+### CLI
+
+```
+python3 preflight/cli.py --prompt-file - --transcript SESSION.jsonl --repo . <<'EOF'
+add a /health endpoint to server.py
+EOF
+```
+
+`--records records.json` (a JSON array of `{"tool","input"}`) substitutes for a
+transcript on tools that don't produce one. `--json` emits machine-readable output.
+
+## Privacy
+
+Local and standard-library only. No sockets are opened. The prompt text is
+inspected in memory and discarded — never stored, logged, or sent anywhere. The
+manifest holds tool names and file paths / search patterns only, never file content.
+
+## Test
+
+```
+python3 -m unittest discover -s tests -q
+```
