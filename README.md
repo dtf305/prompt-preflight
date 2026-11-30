@@ -47,9 +47,16 @@ git clone https://github.com/dtf305/prompt-preflight ~/prompt-preflight
 ~/prompt-preflight/install.sh --project ~/code/app # also link Cursor + Codex for a project
 ```
 
-Update any time with `git -C ~/prompt-preflight pull`; every linked tool follows. The
-installer links each tool to this clone and never touches your personal style config.
-Details in [Install once, stay current](#install-once-stay-current-shared-rule-personal-config-untouched).
+Every linked tool follows the clone, so one update refreshes all of them. Make updates
+**hands-off** with `--auto-update` (schedules a daily `git pull` via launchd on macOS or
+cron on Linux), or do it yourself with `git -C ~/prompt-preflight pull`:
+
+```
+~/prompt-preflight/install.sh --auto-update        # set it and forget it
+```
+
+The installer links each tool to this clone and never touches your personal style
+config. Details in [Install once, stay current](#install-once-stay-current-shared-rule-personal-config-untouched).
 
 Prove it works with no tool and no network:
 
