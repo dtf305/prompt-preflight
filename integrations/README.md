@@ -22,10 +22,10 @@ and every tool gets the rule-based discipline regardless.
 ## Test any of them the same way
 
 Give the tool some context (or let the agent read a file or two), then send a vague
-follow-up — **`fix it`**. With the rule active it asks one concise question (which
+follow-up - **`fix it`**. With the rule active it asks one concise question (which
 file, what change, how we'll know it's done) instead of guessing or re-exploring.
 Remove the rule and ask again: the behaviour flipping with the rule is the proof.
 
 > Paths and front-matter can change between tool versions. If a tool rejects the
 > file, use its in-app rules/instructions box (the "universal" option in each
-> README) — that always works — and check the tool's current docs for the file path.
+> README) - that always works - and check the tool's current docs for the file path.

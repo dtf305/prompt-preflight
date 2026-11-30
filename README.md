@@ -5,16 +5,16 @@ from **re-looking-up things it already has**. It closes the loop after an audit:
 the audit shows *how* you prompt; this fixes the prompt at the moment it runs.
 
 One shared engine, three thin adapters. Standard library only, **no network, no
-stored prompt text** — it reads the *structure* of the prompt and the session
+stored prompt text** - it reads the *structure* of the prompt and the session
 transcript (which files were read, which searches ran) and returns a short block of
 context to inject so the agent reuses what it has.
 
 ```
 [prompt-preflight]
-Context already gathered in this session — REUSE it; do not re-read these files or re-run these searches unless you changed them:
+Context already gathered in this session - REUSE it; do not re-read these files or re-run these searches unless you changed them:
   Files already read: app/server.py, app/db.py
   Searches already run: TenantAuth
-Prompt check — the request is missing: no definition of done (...). Infer it from the context above if you can; otherwise ask one concise question before broad exploration.
+Prompt check - the request is missing: no definition of done (...). Infer it from the context above if you can; otherwise ask one concise question before broad exploration.
 ```
 
 ## What it does
@@ -25,7 +25,7 @@ Prompt check — the request is missing: no definition of done (...). Infer it f
    them directly instead of searching.
 2. **Prompt correctness.** Lints the request for a **target** (file/function/symbol),
    a **goal** (an action verb), and a **definition of done** (a test or behaviour),
-   and names what's missing. "Augment silently" — it never blocks; it only adds
+   and names what's missing. "Augment silently" - it never blocks; it only adds
    context.
 
 ## Surfaces
@@ -70,7 +70,7 @@ EOF
 
 `--records records.json` (a JSON array of `{"tool","input"}`) substitutes for a
 transcript on tools that don't produce one. `--json` emits machine-readable output.
-Run as `python3 -m preflight.cli …` or `python3 preflight/cli.py …` — both work.
+Run as `python3 -m preflight.cli …` or `python3 preflight/cli.py …` - both work.
 
 ### Prove it works (no Kiro, no network)
 
@@ -86,7 +86,7 @@ vague request, and nothing at all for a complete request on a fresh session.
 
 The rule tells the agent to **propose and confirm** rather than guess or interrogate:
 on a vague request it states the specific task it's about to do (target + change +
-how it'll verify) in one line and proceeds unless corrected — with a worked example
+how it'll verify) in one line and proceeds unless corrected - with a worked example
 baked in. Print the canonical rule for any surface:
 
 ```
@@ -113,7 +113,7 @@ a rule tuned to your weak spots.
 ## Privacy
 
 Local and standard-library only. No sockets are opened. The prompt text is
-inspected in memory and discarded — never stored, logged, or sent anywhere. The
+inspected in memory and discarded - never stored, logged, or sent anywhere. The
 manifest holds tool names and file paths / search patterns only, never file content.
 
 ## Test

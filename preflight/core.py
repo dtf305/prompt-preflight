@@ -2,7 +2,7 @@
 
 `augment()` is the whole product in one call: given the prompt text, a Manifest of
 what the session already has, and the repo root, it returns an AugmentResult whose
-`.context` is a short block for the agent to read before it acts — telling it what
+`.context` is a short block for the agent to read before it acts, telling it what
 it already has (so it does not re-read or re-search) and, gently, what the prompt
 is missing. "Augment silently": it never blocks; it only adds context.
 
@@ -59,7 +59,7 @@ class Lint:
         if not self.has_target:
             out.append("no target named (which file, function or symbol?)")
         if not self.has_done:
-            out.append("no definition of done (what does success look like — a test, a behaviour?)")
+            out.append("no definition of done (what does success look like: a test, a behaviour?)")
         return out
 
 
@@ -118,7 +118,7 @@ def augment(prompt_text: str, manifest: Optional[Manifest] = None,
 
     have = bool(manifest.files_read or manifest.searches or manifest.files_edited)
     if have:
-        lines.append("Context already gathered in this session — REUSE it; do not re-read these "
+        lines.append("Context already gathered in this session. REUSE it: do not re-read these "
                      "files or re-run these searches unless you changed them:")
         if manifest.files_read:
             fr = manifest.files_read[:MAX_LISTED]
@@ -140,7 +140,7 @@ def augment(prompt_text: str, manifest: Optional[Manifest] = None,
 
     gaps = lint.gaps
     if gaps:
-        lines.append("Prompt check — the request is missing: " + "; ".join(gaps) + ". "
+        lines.append("Prompt check: the request is missing: " + "; ".join(gaps) + ". "
                      "Don't guess and don't ask an open question: state the specific task you'll do "
                      "(target + change + how you'll verify it) in one line and proceed unless corrected; "
                      "ask only if you can't form a specific interpretation.")

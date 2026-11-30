@@ -4,7 +4,7 @@ Supports the Claude Code transcript (JSONL, one event per line, tool_use blocks
 inside assistant messages). Other tools can build a Manifest directly, or dump a
 small JSON list of {tool, input} records that `from_records` understands.
 
-Only tool *names and file paths / search patterns* are read — never prompt or
+Only tool *names and file paths / search patterns* are read, never prompt or
 file content. Nothing is written or sent anywhere.
 """
 from __future__ import annotations

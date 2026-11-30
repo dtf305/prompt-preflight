@@ -1,4 +1,4 @@
-PROMPT-PREFLIGHT — HOW TO TEST IT
+PROMPT-PREFLIGHT - HOW TO TEST IT
 =================================
 
 What it is
@@ -42,7 +42,7 @@ The behaviour flipping on and off with the rule is the proof.
 
 
 ==================================================================
-FULL INSTALL (for the coding tools — needs the repo)
+FULL INSTALL (for the coding tools - needs the repo)
 ==================================================================
 These steps clone the project first. You need access to the private repo
 dtf305/prompt-preflight (ask Niall if you don't). GitHub CLI ("gh") must be

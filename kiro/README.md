@@ -4,18 +4,18 @@ Kiro has no pre-prompt hook equivalent to Claude Code's `UserPromptSubmit`, so t
 reliable integration is **steering** (always-on instructions the agent self-applies),
 optionally backed by the same `preflight` CLI run from an **agent hook**.
 
-## 1. Steering (always works — this is the one to use)
+## 1. Steering (always works - this is the one to use)
 
 Kiro steering has two scopes:
 
-- **Global — `~/.kiro/steering/`** — applies to **all** workspaces (IDE + CLI). Use
+- **Global - `~/.kiro/steering/`** - applies to **all** workspaces (IDE + CLI). Use
   this to get the discipline everywhere, once:
 
   ```
   mkdir -p ~/.kiro/steering && cp kiro/steering.md ~/.kiro/steering/prompt-preflight.md
   ```
 
-- **Workspace — `.kiro/steering/`** — applies to that one project (overrides global
+- **Workspace - `.kiro/steering/`** - applies to that one project (overrides global
   on conflict):
 
   ```
@@ -23,7 +23,7 @@ Kiro steering has two scopes:
   ```
 
 `steering.md` has `inclusion: always`, so Kiro loads it on every interaction and the
-agent applies the reuse-and-correctness discipline itself — no command execution
+agent applies the reuse-and-correctness discipline itself - no command execution
 required. Notes: global steering covers IDE and CLI, **not** Kiro Web/Mobile (upload
 via Configuration Sync for those); and **custom agents** load steering only if their
 config includes `"resources": ["file://.kiro/steering/**/*.md"]`. Other inclusion
@@ -43,7 +43,7 @@ Kiro fires agent hooks on file events (`fileEdited`, `fileCreated`, …) or from
 manual button (`userTriggered`); there is **no prompt-submit trigger**, so this
 hook is a manual **"Prompt pre-flight"** button you click before kicking off a
 task. Its action asks the agent to apply the reuse-and-correctness discipline, and
-— if a shell is available — to run the bundled engine for an exact manifest:
+- if a shell is available - to run the bundled engine for an exact manifest:
 
 ```
 python3 /ABS/PATH/prompt-preflight/preflight/cli.py --prompt-file - --records .kiro/preflight-records.json --repo .
@@ -59,7 +59,7 @@ Claude Code. The engine makes no network calls and stores nothing.
 > the documented `.kiro.hook` shape (`enabled`, `name`, `description`, `version`,
 > `when.type`, `then.type: askAgent`). If your Kiro build (e.g. Agent 0.66.x)
 > rejects a key, open an existing hook via the Kiro Hooks UI to see the exact shape
-> it writes and adjust — the steering doc in step 1 works regardless and is the
+> it writes and adjust - the steering doc in step 1 works regardless and is the
 > reliable always-on path.
 
 Everything shares one core (`preflight/core.py`); the Claude Code hook, this Kiro

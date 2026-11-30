@@ -38,7 +38,7 @@ _DEMO = [
      "now add a /health endpoint to server.py"),
     ("Vague request, no target or done (reuse + all gaps flagged)", _DEMO_MANIFEST,
      "fix it"),
-    ("Complete request, fresh session (nothing to add — silent)", Manifest(),
+    ("Complete request, fresh session (nothing to add, silent)", Manifest(),
      "Fix the retry in `providers.py` so a 500 is retried and the test passes."),
 ]
 
@@ -57,7 +57,7 @@ def self_check() -> str:
             out.append("INJECTED:")
             out.extend("  " + ln for ln in res.context.splitlines())
         else:
-            out.append("INJECTED: (nothing — request is complete and no context to reuse)")
+            out.append("INJECTED: (nothing: request is complete and no context to reuse)")
         out.append("")
     out.append("If you see the REUSE block in the first two cases and nothing in the third, "
                "the engine is working.")

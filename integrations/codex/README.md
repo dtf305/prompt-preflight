@@ -27,7 +27,7 @@ monorepo.
 
 ## Testing it
 
-In a project where Codex has already read a file or two, give it a vague task — e.g.
+In a project where Codex has already read a file or two, give it a vague task - e.g.
 **`fix it`**. With the instructions active it should ask one concise question
 (which file, what change, how we'll know it's done) and reuse what it already read,
 rather than re-exploring. Remove the lines and ask again to compare.

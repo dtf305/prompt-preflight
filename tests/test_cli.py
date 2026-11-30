@@ -14,7 +14,7 @@ class TestSelfCheck(unittest.TestCase):
         # the vague case flags a missing target
         self.assertIn("no target named", out)
         # the complete, fresh-session case injects nothing
-        self.assertIn("(nothing — request is complete and no context to reuse)", out)
+        self.assertIn("(nothing: request is complete and no context to reuse)", out)
 
     def test_deterministic(self):
         self.assertEqual(self_check(), self_check())
