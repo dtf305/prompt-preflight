@@ -44,12 +44,10 @@ The behaviour flipping on and off with the rule is the proof.
 ==================================================================
 FULL INSTALL (for the coding tools - needs the repo)
 ==================================================================
-These steps clone the project first. You need access to the private repo
-dtf305/prompt-preflight (ask Niall if you don't). GitHub CLI ("gh") must be
-installed and logged in.
+These steps clone the project first. Git must be installed.
 
 Clone it once:
-    gh repo clone dtf305/prompt-preflight ~/prompt-preflight
+    git clone https://github.com/dtf305/prompt-preflight ~/prompt-preflight
 
 Prove the engine works (no tool needed):
     cd ~/prompt-preflight && python3 preflight/cli.py --self-check

@@ -174,3 +174,7 @@ manifest holds tool names and file paths / search patterns only, never file cont
 ```
 python3 -m unittest discover -s tests -q
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
