@@ -1,5 +1,7 @@
 # prompt-preflight
 
+[![tests](https://github.com/dtf305/prompt-preflight/actions/workflows/tests.yml/badge.svg)](https://github.com/dtf305/prompt-preflight/actions/workflows/tests.yml)
+
 > Make a prompt correct before the agent runs, and stop it re-reading what it
 > already has. Works in Claude Code, Kiro, Cursor, Codex, ChatGPT, and Grok.
 
